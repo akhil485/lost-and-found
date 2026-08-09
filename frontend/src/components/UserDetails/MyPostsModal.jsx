@@ -36,7 +36,7 @@ const MyPostsModal = ({ isOpen, onClose }) => {
     try {
       setLoading(true);
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const response = await axios.get('http://localhost:5000/api/posts', config);
+      const response = await axios.get('/api/posts', config);
 
       if (response.data.success && response.data.posts) {
         // Filter posts created by the logged in user
@@ -91,7 +91,7 @@ const MyPostsModal = ({ isOpen, onClose }) => {
     try {
       setActionLoadingId(post.id);
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.put(`http://localhost:5000/api/posts/${post.id}/status`, { status: newStatus }, config);
+      await axios.put(`/api/posts/${post.id}/status`, { status: newStatus }, config);
 
       // Update state locally
       setUserPosts((prev) =>
@@ -133,7 +133,7 @@ const MyPostsModal = ({ isOpen, onClose }) => {
     try {
       setActionLoadingId(postId);
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.delete(`http://localhost:5000/api/posts/${postId}`, config);
+      await axios.delete(`/api/posts/${postId}`, config);
 
       // Remove from state
       setUserPosts((prev) => prev.filter((p) => p.id !== postId));

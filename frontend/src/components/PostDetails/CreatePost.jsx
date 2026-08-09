@@ -143,7 +143,7 @@ const CreatePost = () => {
         }
       };
 
-      const response = await axios.post('http://localhost:5000/api/posts', formData, config);
+      const response = await axios.post('/api/posts', formData, config);
 
       if (response.data.success) {
         toast({

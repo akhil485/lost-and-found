@@ -81,7 +81,7 @@ const Signup = () => {
       }
 
       // Direct Axios call for Sign Up (Registration)
-      const response = await axios.post('http://localhost:5000/api/user/register', formDataToSend, {
+      const response = await axios.post('/api/user/register', formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

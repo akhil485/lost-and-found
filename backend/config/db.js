@@ -8,18 +8,18 @@ const { Pool } = pkg;
 // If DATABASE_URL is provided (e.g. Neon.tech cloud PostgreSQL), use connectionString with SSL enabled
 const poolConfig = process.env.DATABASE_URL
   ? {
-      connectionString: process.env.DATABASE_URL,
-      ssl: {
-        rejectUnauthorized: false
-      }
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+      rejectUnauthorized: false
     }
+  }
   : {
-      user: process.env.DB_USER || "akhil",
-      host: process.env.DB_HOST || "localhost",
-      database: process.env.DB_NAME || "lost_found",
-      password: process.env.DB_PASSWORD || "postgres",
-      port: Number(process.env.DB_PORT) || 5432,
-    };
+    user: process.env.DB_USER || "akhil",
+    host: process.env.DB_HOST || "localhost",
+    database: process.env.DB_NAME || "lost_found",
+    password: process.env.DB_PASSWORD || "postgres",
+    port: Number(process.env.DB_PORT) || 5432,
+  };
 
 const pool = new Pool(poolConfig);
 

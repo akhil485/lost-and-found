@@ -122,18 +122,16 @@ const PostPage = () => {
     try {
       setLoading(true);
       const config = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-      const response = await axios.get('http://localhost:5000/api/posts', config);
+      const response = await axios.get('/api/posts', config);
 
-      if (response.data.success && response.data.posts && response.data.posts.length > 0) {
+      if (response.data.success && response.data.posts) {
         setPosts(response.data.posts);
       } else {
-        // Fallback to sample demo posts matching reference photo if database is empty
-        setPosts(DEMO_POSTS);
+        setPosts([]);
       }
     } catch (error) {
       console.error('Error fetching posts:', error);
-      // Fallback demo posts if backend request fails or requires auth token
-      setPosts(DEMO_POSTS);
+      setPosts([]);
     } finally {
       setLoading(false);
     }

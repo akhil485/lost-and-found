@@ -55,7 +55,7 @@ const PostDetailsPage = () => {
       try {
         setLoading(true);
         const config = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-        const response = await axios.get(`http://localhost:5000/api/posts/${id}`, config);
+        const response = await axios.get(`/api/posts/${id}`, config);
         if (response.data.success && response.data.post) {
           setPost(response.data.post);
         }

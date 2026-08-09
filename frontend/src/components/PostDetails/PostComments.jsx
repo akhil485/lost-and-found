@@ -58,7 +58,7 @@ const PostComments = ({ postId }) => {
     try {
       setLoading(true);
       const config = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-      const response = await axios.get(`http://localhost:5000/api/comments/${postId}`, config);
+      const response = await axios.get(`/api/comments/${postId}`, config);
 
       if (response.data.success && response.data.comments) {
         setCommentList(response.data.comments);
@@ -88,7 +88,7 @@ const PostComments = ({ postId }) => {
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const response = await axios.post(
-        `http://localhost:5000/api/comments/${postId}`,
+        `/api/comments/${postId}`,
         { comment: textToSend },
         config
       );
@@ -132,7 +132,7 @@ const PostComments = ({ postId }) => {
 
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.put(`http://localhost:5000/api/comments/${id}`, { comment: updatedText }, config);
+      await axios.put(`/api/comments/${id}`, { comment: updatedText }, config);
       toast({
         title: 'Comment Updated',
         status: 'success',
@@ -152,7 +152,7 @@ const PostComments = ({ postId }) => {
 
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.delete(`http://localhost:5000/api/comments/${id}`, config);
+      await axios.delete(`/api/comments/${id}`, config);
       toast({
         title: 'Comment Deleted',
         status: 'info',
