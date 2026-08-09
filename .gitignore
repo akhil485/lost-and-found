@@ -1,3 +1,10 @@
+# Environment variables & secrets (Security)
+.env
+backend/.env
+frontend/.env
+*.env
+*.env.local
+
 # Dependencies
 node_modules/
 frontend/node_modules/
@@ -7,9 +14,6 @@ backend/node_modules/
 frontend/dist/
 frontend/build/
 
-# Environment variables (security)
-*.env.local
-
-# OS files
+# OS & Temp files
 .DS_Store
 Thumbs.db
