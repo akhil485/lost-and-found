@@ -42,7 +42,7 @@ export const registerUser = asyncHandler(async (req, res) => {
   const newUserQuery = `
     INSERT INTO users (full_name, email, password, phone_number, profile_image)
     VALUES ($1, $2, $3, $4, $5)
-    RETURNING id, full_name, email, phone_number, profile_image, created_at, updated_at
+    RETURNING id, full_name, email, phone_number, profile_image, created_at
   `;
   const newUserData = [
     full_name,
