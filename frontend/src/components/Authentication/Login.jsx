@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import {
@@ -18,6 +18,7 @@ import {
 } from '@chakra-ui/react';
 import { Mail, Lock, Eye, EyeOff, LogIn } from 'lucide-react';
 import { ChatContext } from '../../context/ChatProvider';
+import { requestGoogleAccessToken } from '../../utils/googleAuth';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -28,7 +29,27 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleClientId, setGoogleClientId] = useState(() => (import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim());
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (googleClientId) return;
+    let isMounted = true;
+    axios.get('/api/user/google-config')
+      .then((res) => {
+        const fetchedId = (res.data?.clientId || '').trim();
+        if (isMounted && fetchedId) {
+          setGoogleClientId(fetchedId);
+        }
+      })
+      .catch(() => {
+        // Handled lazily on click if config endpoint is temporarily unreachable
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [googleClientId]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -66,6 +87,53 @@ const Login = () => {
       setError(err.response?.data?.message || err.message || 'Invalid email or password.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setError('');
+    try {
+      setGoogleLoading(true);
+      let clientId = googleClientId;
+
+      if (!clientId) {
+        const configRes = await axios.get('/api/user/google-config');
+        clientId = (configRes.data?.clientId || '').trim();
+        if (clientId) {
+          setGoogleClientId(clientId);
+        }
+      }
+
+      if (!clientId) {
+        setError('Google Sign-In is not configured yet. Please set GOOGLE_CLIENT_ID in backend/.env.');
+        return;
+      }
+
+      const accessToken = await requestGoogleAccessToken(clientId);
+      const response = await axios.post('/api/user/google', { access_token: accessToken });
+
+      if (response.data.success) {
+        setToken(response.data.token);
+        setUser(response.data.user);
+
+        toast({
+          title: 'Login Successful!',
+          description: 'Welcome back to Lost & Found!',
+          status: 'success',
+          duration: 3000,
+          isClosable: true,
+          position: 'top-right',
+        });
+        navigate('/posts');
+      }
+    } catch (err) {
+      if (err?.code === 'popup_closed') {
+        return;
+      }
+      console.error('Google login error details:', err);
+      setError(err.response?.data?.message || err.message || 'Google login failed. Please try again.');
+    } finally {
+      setGoogleLoading(false);
     }
   };
 
@@ -122,7 +190,7 @@ const Login = () => {
               _focus={{ borderColor: '#0066ff', boxShadow: '0 0 0 3px rgba(0, 102, 255, 0.12)' }}
             />
             <InputRightElement pr={2}>
-              <Button size="sm" variant="ghost" onClick={() => setShowPassword(!showPassword)}>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setShowPassword(!showPassword)}>
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </Button>
             </InputRightElement>
@@ -141,6 +209,7 @@ const Login = () => {
           boxShadow="0 4px 12px rgba(0, 102, 255, 0.25)"
           mt={2}
           isLoading={loading}
+          isDisabled={loading || googleLoading}
         >
           <LogIn size={18} style={{ marginRight: '6px' }} /> Login
         </Button>
@@ -154,12 +223,17 @@ const Login = () => {
 
         {/* Google Button */}
         <Button
+          type="button"
           variant="outline"
           borderColor="gray.200"
           color="gray.700"
           size="md"
           borderRadius="md"
           _hover={{ bg: 'gray.50' }}
+          onClick={handleGoogleLogin}
+          isLoading={googleLoading}
+          loadingText="Connecting to Google..."
+          isDisabled={loading || googleLoading}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" style={{ marginRight: '8px' }}>
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

@@ -14,7 +14,7 @@ import {
   Flex,
   useDisclosure
 } from '@chakra-ui/react';
-import { MapPin, Calendar, ShieldCheck, MessageCircle, Flag } from 'lucide-react';
+import { MapPin, Calendar, ShieldCheck, MessageCircle } from 'lucide-react';
 import UserProfile from '../UserDetails/UserProfile';
 
 const PostDetailsContent = ({ post }) => {
@@ -253,19 +253,24 @@ const PostDetailsContent = ({ post }) => {
                   Please help us get this item back to its owner
                 </Text>
                 <Text fontSize="xs" color="gray.500">
-                  If you found this item or have any information, please contact the owner directly or report it to help us reunite it.
+                  If you found this item or have any information, please contact the poster directly to help us reunite it.
                 </Text>
               </Box>
             </HStack>
 
             <HStack gap={3}>
-              <Button bg="#0066ff" color="white" _hover={{ bg: '#0052cc' }} size="md" borderRadius="md" px={5} fontSize="xs">
+              <Button
+                bg="#0066ff"
+                color="white"
+                _hover={{ bg: '#0052cc' }}
+                size="md"
+                borderRadius="md"
+                px={5}
+                fontSize="xs"
+                onClick={onOpen}
+              >
                 <MessageCircle size={16} style={{ marginRight: '6px' }} />
                 Contact Poster
-              </Button>
-              <Button variant="outline" borderColor="gray.200" size="md" borderRadius="md" px={4} fontSize="xs">
-                <Flag size={16} style={{ marginRight: '6px' }} />
-                Report Post
               </Button>
             </HStack>
           </Flex>
@@ -278,8 +283,8 @@ const PostDetailsContent = ({ post }) => {
         isOpen={isOpen}
         onClose={onClose}
         userData={{
-          full_name: post?.owner_name || 'virat',
-          email: post?.owner_email || 'viratkohli@gmail.com',
+          full_name: post?.owner_name,
+          email: post?.owner_email,
           profile_image: post?.owner_avatar,
           phone_number: post?.owner_phone
         }}

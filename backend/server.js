@@ -1,5 +1,5 @@
+import "./config/env.js";
 import express from "express";
-import dotenv from "dotenv";
 import cors from "cors";
 import path from "path";
 import { connectDB } from "./config/db.js";
@@ -7,8 +7,6 @@ import userRoutes from "./routes/userRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
 import commentRoutes from "./routes/commentRoutes.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
